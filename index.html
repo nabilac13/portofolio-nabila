@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nabila — Portofolio</title>
+<script>
+/* Efek muncul aktif hanya kalau browser mendukung & pengguna tidak mematikan animasi */
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches){
+  window.CAN_REVEAL=true; document.documentElement.classList.add("js");
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#4d4d4d;--bg2:#2a2a2a;--ink:#f5f5f5;--mute:#b8b8b8;--line:rgba(255,255,255,.14);--mx:50%;--my:30%}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(500px circle at var(--mx) var(--my),rgba(255,255,255,.10),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.13;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,#player{position:relative;z-index:2}
+header{position:fixed!important}
+.mute{color:var(--mute)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:#fff;z-index:70}
+.ghost{font-weight:800;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);font-size:clamp(7rem,30vw,26rem);position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);white-space:nowrap;user-select:none;pointer-events:none}
+.stage{perspective:1000px}
+.tilt{transition:transform .15s ease-out;transform-style:preserve-3d}
+.cover{width:min(72vw,420px);aspect-ratio:1;border-radius:20px;overflow:hidden;position:relative;z-index:2;
+background:linear-gradient(#f2f2f2 0 58%,#d4d4d4 58% 61%,#e9e9e9 61%);
+box-shadow:0 40px 70px -10px rgba(0,0,0,.6),0 10px 24px rgba(0,0,0,.35);color:#141414}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);transform:translateX(-120%);animation:shine 5s 1.6s infinite}
+@keyframes shine{to{transform:translateX(120%)}}
+.car{position:absolute;left:14%;right:12%;bottom:18%;height:20%;background:#161616;border-radius:40% 30% 10% 10%/60% 50% 10% 10%}
+.car::before{content:"";position:absolute;left:18%;right:22%;bottom:90%;height:70%;border:3px solid #161616;border-bottom:0;border-radius:10px 14px 0 0}
+.fig{position:absolute;left:46%;bottom:36%;width:7%;height:15%;background:#161616;border-radius:40% 40% 10% 10%;animation:sway 3.2s ease-in-out infinite;transform-origin:bottom}
+.fig::before{content:"";position:absolute;left:-190%;right:-190%;top:10%;height:14%;background:#161616;border-radius:99px}
+@keyframes sway{50%{transform:rotate(-5deg)}}
+.vinyl{position:absolute;z-index:1;width:min(66vw,390px);aspect-ratio:1;border-radius:50%;top:50%;left:50%;
+background:radial-gradient(circle,#ddd 0 18%,#111 18.5% 20%,transparent 20%),repeating-radial-gradient(circle,#161616 0 2px,#262626 3px 4px);
+box-shadow:0 20px 40px rgba(0,0,0,.5);transform:translate(-10%,-50%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.12),transparent 30%,transparent 50%,rgba(255,255,255,.12),transparent 80%)}
+.vwrap{position:absolute;inset:0;display:grid;place-items:center}
+.playing .vinyl{transform:translate(38%,-50%)}
+.vspin{animation:spin 6s linear infinite;animation-play-state:paused}
+.playing .vspin{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.marq{display:flex;width:max-content;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marq span{font-size:clamp(1.6rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;padding:0 1.6rem;white-space:nowrap}
+.marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5)}
+.track{border-top:1px solid var(--line);transition:background .25s}
+.track:last-child{border-bottom:1px solid var(--line)}
+.track:hover{background:rgba(255,255,255,.05)}
+.track.hide{display:none}
+.track button{width:100%;text-align:left}
+.track .nm{transition:transform .3s}
+.track:hover .nm{transform:translateX(10px)}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.track.open .detail{grid-template-rows:1fr}
+.detail>div{overflow:hidden}
+.track.open .chev{transform:rotate(90deg)}
+.chev{transition:transform .25s}
+.ph{background:repeating-linear-gradient(45deg,#3a3a3a 0 10px,#454545 10px 20px);border-radius:12px;aspect-ratio:16/9;display:grid;place-items:center;color:var(--mute);font-size:.8rem;filter:grayscale(1)}
+.chip{border:1px solid var(--line);border-radius:99px;padding:.2rem .75rem;font-size:.78rem;transition:.2s}
+.fil[aria-pressed=true],.tab[aria-pressed=true]{background:var(--ink);color:#222}
+.card{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);backdrop-filter:blur(6px);transition:transform .3s,background .3s}
+.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.09)}
+.big{font-size:clamp(2.6rem,9vw,6.5rem);font-weight:800;letter-spacing:-.05em;line-height:.95}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+.bars span{display:inline-block;width:3px;height:12px;background:var(--ink);margin-right:2px;transform-origin:bottom;transform:scaleY(.3);animation:eq .9s ease-in-out infinite;animation-play-state:paused}
+.playing .bars span{animation-play-state:running}
+.bars span:nth-child(2){animation-delay:.2s}.bars span:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{transform:scaleY(1)}}
+header.fixed{padding-top:max(1rem,env(safe-area-inset-top));padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+#player{bottom:max(1rem,env(safe-area-inset-bottom))}
+#menu{display:none}#menu.open{display:flex}
+@media (max-width:640px){.playing .vinyl{transform:translate(24%,-50%)}.ghost{top:40%}.card:hover{transform:none}}
+.ph-big{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:1rem;font-weight:800;font-size:1.4rem;letter-spacing:-.03em;color:rgba(255,255,255,.75);background:repeating-linear-gradient(45deg,#383838 0 12px,#424242 12px 24px)}
+.pc{transition:transform .35s,background .35s}
+.pc:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+@media (hover:none){.pc img{filter:none!important}.pc:hover{transform:none}}
+@media (max-height:500px) and (orientation:landscape){#hero{min-height:auto;padding-top:6rem;padding-bottom:4rem}}
+.vinyl{cursor:pointer;padding:0;border:0}
+.vinyl:hover{filter:brightness(1.18)}
+.vinyl:focus-visible{outline-offset:6px;border-radius:50%}
+.vhint{animation:pulse 1.8s ease-out infinite;transition:opacity .3s}
+.playing .vhint{opacity:0;animation:none}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(255,255,255,.55)}to{box-shadow:0 0 0 20px rgba(255,255,255,0)}}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:80;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);border:1px solid var(--line);padding:.6rem 1.1rem;border-radius:99px;font-size:.85rem;max-width:90vw;text-align:center;transition:.3s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.cover.has-img{color:#fff;background:#222}
+.cover.has-img .car,.cover.has-img .fig{display:none}
+.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),transparent 45%,transparent 70%,rgba(0,0,0,.45))}
+/* ===== Efek muncul saat scroll (scroll reveal) ===== */
+.js .rv{opacity:0;transform:translateY(34px);
+transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.js .rv-l{transform:translateX(-36px)}
+.js .rv-z{transform:translateY(24px) scale(.94)}
+.js .rv-line{opacity:1;transform:scaleX(0);transform-origin:left}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="fixed top-0 inset-x-0 z-30 flex items-center justify-between px-5 md:px-10 py-4 backdrop-blur-md bg-black/25">
+  <a href="#top" class="font-extrabold tracking-tight">Portofolio Nabila</a>
+  <nav class="hidden md:flex gap-7 text-sm mute" id="nav"></nav>
+  <div class="flex items-center gap-2">
+    <div class="flex rounded-full border border-white/20 p-0.5 text-xs font-bold">
+      <button class="tab rounded-full px-3.5 py-2" data-l="id" aria-pressed="true">ID</button>
+      <button class="tab rounded-full px-3.5 py-2" data-l="en" aria-pressed="false">EN</button>
+    </div>
+    <button id="menuBtn" class="md:hidden w-10 h-10 grid place-items-center rounded-full border border-white/20" aria-label="Menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div id="menu" class="md:hidden absolute top-full inset-x-0 flex-col bg-black/80 backdrop-blur-lg border-t border-white/10 px-5 py-3 text-lg font-bold"></div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section id="hero" class="stage min-h-[100svh] flex flex-col items-center justify-center px-5 pt-24 pb-10 md:pb-28 relative overflow-hidden">
+    <div class="ghost" aria-hidden="true">nabila</div>
+    <div class="tilt relative rise" id="tilt" style="animation-delay:.15s">
+      <div class="vwrap"><button type="button" class="vinyl" id="vinylBtn" aria-label="Putar lagu">
+        <span class="vspin relative w-full h-full rounded-full grid place-items-center"><img src="images/About_You_.jpg" alt="" class="w-[36%] aspect-square rounded-full object-cover bg-[#ddd]"><span class="absolute w-[4%] aspect-square rounded-full bg-[#111] ring-2 ring-white/30"></span></span>
+        <span class="vhint absolute z-10 right-[9%] top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white text-black grid place-items-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>
+      </button></div>
+      <div class="cover">
+        <div class="car"></div><div class="fig"></div>
+        <div class="absolute top-5 left-6"><p class="text-3xl md:text-4xl font-extrabold leading-none tracking-tight">Ummu<br>Nabila</p></div>
+        <div class="absolute bottom-4 right-5 text-xs font-bold" id="coverTag"></div>
+      </div>
+    </div>
+    <div class="mt-14 text-center md:text-left md:mt-0 md:absolute md:left-12 md:bottom-24 rise" style="animation-delay:.5s">
+      <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight" id="heroTitle"></h1>
+      <p class="mute h-6" id="heroSub"></p>
+    </div>
+    <a href="#about" class="hidden md:block absolute right-12 bottom-24 text-sm mute rise" style="animation-delay:.7s" id="scrollHint"></a>
+  </section>
+
+  <!-- Marquee -->
+  <div class="border-y border-white/15 py-5 overflow-hidden bg-black/20" aria-hidden="true"><div class="marq" id="marq"></div></div>
+
+  <!-- About -->
+  <section id="about" class="max-w-6xl mx-auto px-5 py-28 grid lg:grid-cols-[1.25fr_1fr] gap-12 lg:gap-16 items-center">
+    <div class="order-last lg:order-none">
+      <h2 class="big">Ummu Nabilah</h2>
+      <div class="h-px w-32 bg-white mt-6 mb-10"></div>
+      <p class="mute text-sm mb-3" data-t="born"></p>
+      <p class="leading-relaxed" data-t="aboutP"></p>
+      <div class="grid sm:grid-cols-2 gap-8 mt-10">
+        <div><h3 class="font-bold text-lg mb-3" data-t="aboutH2"></h3><p class="mute text-sm leading-relaxed" data-t="aboutP2"></p></div>
+        <div><h3 class="font-bold text-lg mb-3" data-t="portH"></h3><p class="mute text-sm leading-relaxed" data-t="portP"></p></div>
+      </div>
+    </div>
+    <div class="ph overflow-hidden" id="photoBox" style="aspect-ratio:1"><span data-t="photo"></span></div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="max-w-5xl mx-auto px-5 py-28">
+    <h2 class="big" data-t="projH"></h2>
+    <p class="mute mt-4 mb-8" data-t="projSub"></p>
+    <div class="flex gap-2 mb-8" id="filters"></div>
+    <div id="tracks" class="grid sm:grid-cols-2 gap-6"></div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="max-w-5xl mx-auto px-5 py-28">
+    <h2 class="big mb-12" data-t="expH"></h2>
+    <ol class="relative border-l border-white/25 ml-2 space-y-10" id="exp"></ol>
+  </section>
+
+  <!-- Playlist -->
+  <section id="playlist" class="max-w-5xl mx-auto px-5 py-28">
+    <h2 class="big mb-4" data-t="playlistH"></h2>
+    <p class="mute mb-10" data-t="playlistSub"></p>
+    <div class="rounded-2xl overflow-hidden border border-white/15">
+      <iframe src="https://open.spotify.com/embed/playlist/4oba8e995HoTnE6807SJFJ?utm_source=generator"
+        width="100%" height="352" style="display:block" frameborder="0"
+        allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy" title="Spotify playlist"></iframe>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-5xl mx-auto px-5 py-28">
+    <h2 class="big" data-t="contH"></h2>
+    <p class="mute mt-4 mb-10 text-lg" data-t="contSub"></p>
+    <div class="grid sm:grid-cols-3 gap-4">
+      <a class="card p-6 block" href="https://instagram.com/_nnbllaaar" target="_blank" rel="noopener"><p class="mute text-sm">Instagram</p><p class="font-bold text-lg mt-1">@_nnbllaaar</p></a>
+      <a class="card p-6 block" href="https://www.threads.com/@penyuuulautt_" target="_blank" rel="noopener"><p class="mute text-sm">Threads</p><p class="font-bold text-lg mt-1">@penyuuulautt_</p></a>
+      <a class="card p-6 block" href="tel:+6281568473238"><p class="mute text-sm" data-t="phone"></p><p class="font-bold text-lg mt-1">+62 815-6847-3238</p></a>
+      <a class="card p-6 block" href="https://github.com/nabilac13" target="_blank" rel="noopener"><p class="mute text-sm">GitHub</p><p class="font-bold text-lg mt-1">nabilac13</p></a>
+    </div>
+    <p class="mute text-sm mt-20">© 2026 Ummu Nabilah</p>
+  </section>
+</main>
+
+<!-- Musik: diputar lewat klik piringan hitam di hero. Ganti src dengan file musikmu -->
+<audio id="audio" src="music/about-you.mp3" loop preload="none"></audio>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ====== EDIT DATA DI SINI ======
+const PHOTO = "images/child.png";
+const COVER = "images/foto.png"; // foto di kartu hero; kalau tidak ada, dipakai foto profil (PHOTO), lalu ilustrasi bawaan
+const SONG = { title:"About You", artist:"The 1975" };
+const skills = ["HTML","Tailwind CSS","JavaScript","React","Vue"];
+const projects = [
+ {type:"web", name:"SPMB — Penerimaan Murid Baru", img:"images/spmb.png", id:"Sistem pendaftaran online untuk calon murid baru, dari isi formulir sampai pengumuman hasil.", en:"An online registration system for new students, from filling the form to announcing results.", tech:["HTML","CSS","JavaScript"], link:"http://spmb-smk.vercel.app/" },
+ {type:"web", name:"Perpustakaan Digital", img:"images/perpustakaan.png", id:"Katalog buku dan peminjaman digital supaya siswa mudah mencari bacaan.", en:"A digital book catalog and lending system so students can find reading easily.", tech:["HTML","CSS","JavaScript"], link:"https://github.com/nabilac13/perpustakaan-smk"},
+ {type:"game", name:"Vocaboo", img:"images/vocaboo.png", id:"Gim edukasi untuk belajar kosakata bahasa Inggris dengan cara yang menyenangkan.", en:"An educational game for learning English vocabulary in a fun way.", tech:["JavaScript","HTML","Tailwind","JavaScript"], link:"#"},
+ {type:"web", name:"Website Ayam Geprek", img:"images/ayam-geprek.png", id:"Website tempat makan ayam geprek berisi menu, harga, dan info pemesanan.", en:"A fried-chicken restaurant website with menu, prices, and ordering info.", tech:["GoogleSites"], link:"https://sites.google.com/view/geprekmantep/beranda"},
+ {type:"web", name:"Web Parkir", img:"images/parkir.png", id:"Aplikasi web untuk mencatat kendaraan yang masuk dan keluar area parkir.", en:"A web app for recording vehicles entering and leaving a parking area.", tech:["HTML","Tailwind","JavaScript"], link:"https://parknetic.rf.gd/"},
+ {type:"web", name:"Peminjaman Alat", img:"images/peminjaman-alat.png", id:"Web untuk mengajukan dan memantau peminjaman alat sekolah.", en:"A web app for requesting and tracking school equipment loans.", tech:["React.js"], link:"https://pinjam-in.rf.gd/"},
+ {type:"web", name:"Pengaduan Sekolah", img:"images/pengaduan.png", id:"Platform bagi siswa untuk menyampaikan pengaduan dan melihat tindak lanjutnya.", en:"A platform for students to submit complaints and follow their progress.", tech:["React.js"], link:"https://aspirasi-sekolah.nfy.fyi"},
+ {type:"web", name:"Kalkulatorku digital", img:"images/kalkulator.png", id:"Platform kalkulator digital yang memudahkan pengguna melakukan perhitungan matematika secara cepat, praktis, dan akurat.", en:"A digital calculator platform that helps users perform mathematical calculations quickly, easily, and accurately.", tech:["HTML", "CSS", "JavaScript"], link:"https://velora-calculator.vercel.app/"},
+];
+const experience = [{year:"2026",
+ id:{t:"Prakerin (Praktik Kerja Industri)",p:"Nama perusahaan / instansi — isi peran dan apa saja yang dikerjakan selama prakerin."},
+ en:{t:"Internship (Industrial Work Practice)",p:"Company / institution name — describe your role and what you worked on."}},
+{year:"2025",
+ id:{t:"Peserta Olimpiade Mapel PAI",p:"Mengikuti lomba olimpiade mata pelajaran Pendidikan Agama Islam (PAI)."},
+ en:{t:"Islamic Education (PAI) Subject Olympiad Participant",p:"Took part in an Islamic Education (PAI) subject olympiad competition."}},
+{year:"22 Mei 2026",
+ id:{t:"Webinar \"Start Lebih Awal: Strategi Lolos TKA SMA 2026 dari Kelas 11\"",p:"Peserta webinar yang diselenggarakan oleh SimbusPTN secara online melalui Zoom Meeting."},
+ en:{t:"Webinar \"Start Early: Strategy to Pass the 2026 SMA TKA from Grade 11\"",p:"Participated in a webinar organized by SimbusPTN, held online via Zoom Meeting."}}];
+const T = {
+ id:{nav:["Tentang","Proyek","Pengalaman","Playlist","Kontak"],heroTitle:"Nabila",roles:["Frontend Developer","Siswa Jurusan PPLGIM","Pembuat Tampilan Web"],
+  hint:"Gulir ke bawah ↓",tag:"Side A",aboutH:"Tentang aku",photo:"foto kamu di sini",
+  born:"Lahir di Magelang, 13 November 2008.",aboutP:"Saya adalah pribadi yang kreatif, memiliki rasa ingin tahu yang tinggi, dan senang mencoba berbagai hal baru. Saya memiliki ketertarikan pada dunia teknologi dan komputer, khususnya dalam pengembangan tampilan website serta desain antarmuka digital. Bagi saya, belajar merupakan proses untuk terus mengeksplorasi kemampuan dan menemukan hal-hal baru. Selain tertarik pada bidang teknologi, saya juga memiliki beberapa hobi seperti mendengarkan musik, menonton film, dan memasak. Melalui berbagai pengalaman dan kegiatan yang saya jalani, saya terus berusaha mengembangkan kreativitas, menambah wawasan, serta meningkatkan kemampuan diri.",aboutH2:"Tentang Saya",aboutP2:"Saya adalah siswa SMK Ma'arif Walisongo Kajoran jurusan Pengembangan Perangkat Lunak dan Gim (PPLG). Saya memiliki minat dalam mempelajari pemrograman, membuat tampilan website, dan mengembangkan berbagai fitur digital. Saya senang mencoba hal baru dan terus meningkatkan kemampuan melalui proses belajar dan praktik.",portH:"Portofolio saya",portP:"Portofolio ini merupakan kumpulan informasi mengenai diri saya, serta proyek pengembangan website yang pernah dikerjakan. Setiap karya menjadi bagian dari perjalanan saya dalam belajar, berkreasi, dan mengembangkan kemampuan di bidang teknologi.",
+  stats:["Proyek","Tools","Prakerin"],dName:"Nama",dSchool:"Sekolah",dMajor:"Jurusan",major:"Pengembangan Perangkat Lunak dan Gim",skillH:"Skill dan tools",
+  projH:"Proyek",projSub:"Klik kartu untuk membuka proyeknya.",all:"Semua",web:"Web",game:"Gim",shot:"screenshot proyek",open:"Lihat proyek",
+  expH:"Pengalaman",playlistH:"Playlist",playlistSub:"Lagu-lagu yang biasa aku dengerin, bisa diputar langsung di sini.",contH:"Ayo Saling Terhubung",contSub:"Punya ide atau mau kenalan? Hubungi aku lewat:",phone:"Telepon",play:"Putar",pause:"Jeda",nofile:"Taruh file musik di music/about-you.mp3"},
+ en:{nav:["About","Projects","Experience","Playlist","Contact"],heroTitle:"Nabila",roles:["Frontend Developer","Software Student","Web Interface Builder"],
+  hint:"Scroll down ↓",tag:"Side A",aboutH:"About me",photo:"your photo here",
+  born:"Born in Magelang, 13 November 2008.",aboutP:"I am a creative person with high curiosity who enjoys trying new things. I am interested in technology and computers, especially in developing website interfaces and digital interface design. For me, learning is a process of continuously exploring my abilities and discovering new things. Besides technology, I also enjoy listening to music, watching films, and cooking. Through the experiences and activities I take part in, I keep working to grow my creativity, broaden my horizons, and improve myself.",aboutH2:"About Me",aboutP2:"I am a student at SMK Ma'arif Walisongo Kajoran majoring in Software and Game Development (PPLG). I am interested in learning programming, building website interfaces, and developing various digital features. I enjoy trying new things and keep improving through learning and practice.",portH:"My Portfolio",portP:"This portfolio is a collection of information about me and the website development projects I have worked on. Each piece is part of my journey in learning, creating, and growing in the field of technology.",
+  stats:["Projects","Tools","Internship"],dName:"Name",dSchool:"School",dMajor:"Major",major:"Software and Game Development",skillH:"Skills and tools",
+  projH:"Projects",projSub:"Click a card to open the project.",all:"All",web:"Web",game:"Game",shot:"project screenshot",open:"View project",
+  expH:"Experience",playlistH:"Playlist",playlistSub:"Songs I usually listen to, playable right here.",contH:"Let's talk",contSub:"Got an idea or want to say hi? Reach me on:",phone:"Phone",play:"Play",pause:"Pause",nofile:"Put your audio at music/about-you.mp3"}
+};
+// ====== AKHIR DATA ======
+
+let lang="id", filter="all", animTracks=true, firstRender=true;
+const $=s=>document.querySelector(s), ids=["about","projects","experience","playlist","contact"];
+
+function render(){
+ const t=T[lang]; document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("#heroTitle").textContent=t.heroTitle; $("#scrollHint").textContent=t.hint; $("#coverTag").textContent=t.tag;
+ $("#nav").innerHTML=t.nav.map((n,i)=>`<a class="hover:text-white" href="#${ids[i]}">${n}</a>`).join("");
+ $("#menu").innerHTML=t.nav.map((n,i)=>`<a class="py-3 border-b border-white/10 last:border-0" href="#${ids[i]}">${n}</a>`).join("");
+ const words=skills.concat(["Frontend","Game Dev"]);
+ $("#marq").innerHTML=words.concat(words).map(w=>`<span>${w}</span>`).join("");
+ $("#filters").innerHTML=["all","web","game"].map(f=>`<button class="fil chip py-1.5 px-4" data-f="${f}" aria-pressed="${f===filter}">${t[f]}</button>`).join("");
+ $("#tracks").innerHTML=projects.map((p,i)=>({p,i})).filter(({p})=>filter==="all"||p.type===filter).map(({p,i})=>`
+  <a class="pc group block rounded-2xl overflow-hidden border border-white/15 bg-white/5 backdrop-blur" href="${p.link}"${p.link==="#"?"":' target="_blank" rel="noopener"'}>
+   <div class="relative overflow-hidden aspect-video">
+    ${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-500" onerror="this.outerHTML='<div class=ph-big><span>'+this.alt+'</span></div>'">`:`<div class="ph-big"><span>${p.name}</span></div>`}
+    <span class="absolute top-3 left-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur grid place-items-center text-xs font-bold">${i+1}</span>
+    <span class="chip absolute top-3 right-3 bg-black/60 backdrop-blur">${t[p.type]}</span>
+    <span class="absolute inset-0 grid place-items-center bg-black/50 opacity-0 group-hover:opacity-100 transition font-bold">${t.open} ↗</span>
+   </div>
+   <div class="p-5 space-y-3">
+    <h3 class="font-bold text-xl tracking-tight">${p.name}</h3>
+    <p class="mute text-sm leading-relaxed">${p[lang]}</p>
+    <div class="flex flex-wrap gap-2">${p.tech.map(x=>`<span class="chip">${x}</span>`).join("")}</div>
+   </div></a>`).join("");
+ $("#exp").innerHTML=experience.map(e=>`<li class="ml-7 relative"><span class="absolute -left-[35px] top-2 w-3.5 h-3.5 rounded-full bg-white ring-4 ring-white/20"></span>
+  <p class="mute text-sm">${e.year}</p><h3 class="font-bold text-2xl tracking-tight">${e[lang].t}</h3><p class="mute mt-2 max-w-xl">${e[lang].p}</p></li>`).join("");
+ if(animTracks)document.querySelectorAll("#tracks > a").forEach((c,k)=>arm(c,(k%2)*.12));
+ if(firstRender)document.querySelectorAll("#exp li").forEach((c,k)=>arm(c,k*.12,"l"));
+ animTracks=false;firstRender=false;
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+ if(PHOTO)$("#photoBox").innerHTML=`<img src="${PHOTO}" alt="Nabila" class="w-full h-full object-cover grayscale" onerror="this.remove()">`;
+ sync();
+}
+
+document.addEventListener("click",e=>{
+ const pc=e.target.closest("a.pc"); if(pc&&pc.getAttribute("href")==="#")e.preventDefault();
+ const tb=e.target.closest(".tab"); if(tb){lang=tb.dataset.l;render();return}
+ const f=e.target.closest(".fil"); if(f){filter=f.dataset.f;animTracks=true;render();return}
+ const b=e.target.closest(".track button");
+ if(b){const r=b.parentElement,o=!r.classList.contains("open");r.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}
+});
+
+// Efek: sorotan kursor, kartu miring, progress scroll
+addEventListener("pointermove",e=>{
+ document.body.style.setProperty("--mx",e.clientX+"px");document.body.style.setProperty("--my",e.clientY+"px");
+ const h=$("#hero").getBoundingClientRect();
+ if(e.clientY<h.bottom&&matchMedia("(pointer:fine)").matches){
+  const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+  $("#tilt").style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`}
+});
+const menu=$("#menu"),mb=$("#menuBtn");
+mb.addEventListener("click",()=>{const o=menu.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+menu.addEventListener("click",e=>{if(e.target.closest("a")){menu.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+addEventListener("scroll",()=>{
+ const d=document.documentElement;$("#prog").style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+"%"});
+
+// Teks peran berganti-ganti
+let ri=0,ci=0,del=false;
+(function type(){
+ const w=T[lang].roles[ri%3];
+ ci+=del?-1:1; $("#heroSub").textContent=w.slice(0,Math.max(ci,0))+"▍";
+ let wait=del?35:75;
+ if(!del&&ci>=w.length){del=true;wait=1400}
+ else if(del&&ci<=0){del=false;ri++;wait=300}
+ setTimeout(type,wait);
+})();
+
+// Musik: klik piringan = putar / jeda
+const audio=$("#audio"),vb=$("#vinylBtn"),toast=$("#toast");
+let tt;
+function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),3500)}
+vb.addEventListener("click",()=>{
+ if(audio.paused)audio.play().catch(()=>say(T[lang].nofile));
+ else audio.pause();
+});
+function sync(){
+ const p=!audio.paused;
+ document.body.classList.toggle("playing",p);
+ vb.setAttribute("aria-label",p?T[lang].pause:T[lang].play);
+}
+audio.addEventListener("play",sync);audio.addEventListener("pause",sync);
+// Gambar cover: coba COVER, lalu PHOTO; kalau dua-duanya tidak ada, ilustrasi bawaan tetap tampil
+(function(){
+ const srcs=[COVER,PHOTO].filter(Boolean);
+ (function next(i){
+  if(i>=srcs.length)return;
+  const im=new Image();
+  im.onload=()=>{
+   const c=document.querySelector(".cover"),d=document.createElement("div");
+   d.className="cimg absolute inset-0";
+   im.alt="";im.className="w-full h-full object-cover grayscale";im.style.objectPosition="center 25%";
+   d.appendChild(im);c.prepend(d);c.classList.add("has-img");
+  };
+  im.onerror=()=>next(i+1);
+  im.src=srcs[i];
+ })(0);
+})();
+// ====== Efek muncul saat scroll ======
+const io=window.CAN_REVEAL?new IntersectionObserver(es=>es.forEach(en=>{
+ if(!en.isIntersecting)return;
+ const el=en.target; io.unobserve(el); el.classList.add("in");
+ // setelah animasi selesai, lepas class supaya efek hover bawaan (kartu naik, dll) normal lagi
+ setTimeout(()=>el.classList.remove("rv","in","rv-"+el.dataset.k),(+el.dataset.d||0)*1000+1100);
+}),{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
+
+function arm(el,delay=0,kind=""){
+ if(!io||!el)return;
+ el.classList.add("rv");if(kind)el.classList.add("rv-"+kind);
+ el.style.setProperty("--d",delay+"s");el.dataset.d=delay;el.dataset.k=kind;
+ io.observe(el);
+}
+function armAll(sel,step=0,kind="",base=0){
+ document.querySelectorAll(sel).forEach((el,i)=>arm(el,base+i*step,kind));
+}
+// Tentang
+armAll("#about h2");
+armAll("#about .h-px",0,"line",.15);
+armAll("#about [data-t=born]",0,"",.2);
+armAll("#about [data-t=aboutP]",0,"",.28);
+armAll("#about .grid > div",.14,"",.1);
+armAll("#photoBox",0,"z");
+// Proyek, Pengalaman, Kontak (kartu proyek & timeline diatur di render())
+armAll("#projects h2");
+armAll("#projects [data-t=projSub]",0,"",.1);
+armAll("#filters",0,"",.18);
+armAll("#experience h2");
+armAll("#playlist h2");
+armAll("#playlist [data-t=playlistSub]",0,"",.1);
+armAll("#contact h2");
+armAll("#contact [data-t=contSub]",0,"",.1);
+armAll("#contact .card",.1,"z",.15);
+armAll("#contact > p.mt-20",0,"",.3);
+
+render();
+</script>
+</body>
+</html>
